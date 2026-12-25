@@ -36,7 +36,7 @@ function Exercises() {
             setMessage('')
             try {
                 const res = await axios.get<Exercise[]>('http://localhost:5000/api/exercises')
-                if(!cancelled) setAllExercises(res.data)
+                if(!cancelled) setAllExercises([...res.data].sort((a, b) => a.name.localeCompare(b.name)))
             } catch {
                 if(!cancelled) setMessage('Could not load exercises. Please try again.')
             } finally {
@@ -144,7 +144,12 @@ function Exercises() {
                                         : 'border-[#41235C]/70 bg-[#D0B1FC]/[0.03] hover:border-[#75569A]'
                                 }`}
                             >
-                                <div aria-hidden="true" className="aspect-[5/2] rounded-[10px] border border-[#41235C]/60 bg-[#1B122B]" />
+                                <img
+                                    src={exercise.image}
+                                    alt=""
+                                    loading="lazy"
+                                    className="w-full aspect-[5/2] rounded-[10px] border border-[#41235C]/60 bg-[#1B122B] object-cover"
+                                />
                                 <div className="flex items-center justify-between gap-[10px] px-[3px] pt-[15px] pb-[5px]">
                                     <div className="min-w-0">
                                         <h2 className="text-[16px] font-semibold text-white break-words">{exercise.name}</h2>

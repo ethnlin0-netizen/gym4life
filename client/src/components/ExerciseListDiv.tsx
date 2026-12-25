@@ -45,7 +45,7 @@ function ExerciseListDiv({ workoutId, onExerciseAdded, onClose }: ExerciseListDi
         async function fetchExercises() {
             try {
                 const res = await axios.get<Exercise[]>('http://localhost:5000/api/exercises')
-                setAllExercises(res.data)
+                setAllExercises([...res.data].sort((a, b) => a.name.localeCompare(b.name)))
             } catch {
                 setMessage('Could not load exercises')
             }
@@ -93,7 +93,7 @@ function ExerciseListDiv({ workoutId, onExerciseAdded, onClose }: ExerciseListDi
                 ))}
                 {/*<button onClick={() => setActiveTab('Cardio')}>Cardio</button>*/}
             </div>
-            <div className="grid mt-[15px] gap-y-[10px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
+            <div className="grid mt-[15px] gap-y-[10px] max-h-[400px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
                 {filteredExercises.map((exercise) => (
                     <div className="
                         bg-[#D0B1FC]/5 ml-[30px] border border-[#41235C] 

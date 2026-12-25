@@ -15,9 +15,11 @@ function ExerciseDetails({ exercise, category }: ExerciseDetailsProps) {
                 {category}
             </span>
 
-            {/* Blank until preview images are added. */}
-            <div role="img" aria-label="Exercise preview placeholder; image not available yet"
-                className="mt-[20px] aspect-[2/1] xl:aspect-[16/9] rounded-[12px] border border-[#41235C]/70 bg-[#1B122B]" />
+            <img
+                src={exercise.image}
+                alt={exercise.name}
+                className="mt-[20px] w-full aspect-[2/1] xl:aspect-[16/9] rounded-[12px] border border-[#41235C]/70 object-cover bg-[#1B122B]"
+            />
 
             <h3 className="mt-[22px] text-[14px] font-semibold text-white">About this exercise</h3>
             <p className="mt-[8px] text-[14px] leading-relaxed text-[#B2A2CF]">
@@ -42,7 +44,7 @@ function ExerciseDetails({ exercise, category }: ExerciseDetailsProps) {
                             {exercise.secondaryMuscles?.map(muscle => (
                                 <span key={muscle} className="rounded-full border border-[#75569A] bg-[#75569A]/10 px-[10px] py-[4px] text-[12px] capitalize text-[#D0B1FC]">{muscle.replaceAll('-', ' ')}</span>
                             ))}
-                            {!exercise.secondaryMuscles?.length && <p className="text-[12px] text-[#B2A2CF]">Not specified yet</p>}
+                            {!exercise.secondaryMuscles?.length && <p className="text-[12px] text-[#B2A2CF]">None</p>}
                         </div>
                     </div>
                 </div>

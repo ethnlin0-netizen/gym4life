@@ -5,6 +5,11 @@ import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { X, ChevronRight } from 'lucide-react'
 
+interface SetInput{
+    weight: number
+    reps: number
+}
+
 interface ExerciseCardProps{
     exercise: Exercise
     workoutId?: string
@@ -41,11 +46,30 @@ function ExerciseCard({ exercise, workoutId, onExerciseAdded, exerciseType, onBa
             </div>
             <p className="text-[30px] text-[#FFFFFF] ml-[20px] font-bold text-shadow-lg text-shadow-[#5D0E49]">{exercise.name.toUpperCase()}</p>
             <div className="mt-[10px] bg-[#801454]/30 w-[400px] h-[1px] mx-auto" />
-            <div className="mt-[15px] border border-[#073D53] ml-[20px] w-[360px] h-[200px]">
-                <p className="text-[#02ECF6] text-[12px] mt-[165px] ml-[15px]">FORM PREVIEW</p>
+            <div className="relative isolate mt-[15px] ml-[20px] border border-[#00f5ff]/25 bg-[#0a001a] w-[360px] h-[200px] overflow-hidden">
+                <img
+                    src={exercise.image}
+                    alt={`${exercise.name} demonstration`}
+                    className="w-full h-full object-cover object-center opacity-[0.85] mix-blend-luminosity" 
+                />
+
+                {/*Neon Tint*/}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,45,120,0.25)_0%,rgba(0,245,255,0.10)_50%,rgba(120,0,200,0.25)_100%)] mix-blend-screen"
+                />
+                
+                {/* Scanlines */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_2px,rgba(0,0,0,0.15)_2px,rgba(0,0,0,0.15)_4px)]"
+                />
+                
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0A0019] via-transparent to-transparent" />
+                <p className="absolute bottom-[15px] left-[15px] text-[#02ECF6] text-[12px]">FORM PREVIEW</p>
             </div>
             <div className="mt-[15px] ml-[20px] border border-[#3D0A2F] bg-[#0A0019] w-[360px] h-[160px]">
-                <p className="text-[#B2A2CF] text-[11px] mt-[15px] ml-[15px] mr-[15px]">{exercise.description}</p>
+                                <p className="text-[#B2A2CF] text-[13px] mt-[15px] ml-[15px] mr-[15px]">{exercise.description}</p>
             </div>
             {workoutId && onExerciseAdded && (
                 <div className="mt-[10px] ml-[20px] flex" onClick={handleAdd}>
@@ -53,7 +77,7 @@ function ExerciseCard({ exercise, workoutId, onExerciseAdded, exerciseType, onBa
                     <ChevronRight size={15} className="text-[#FF2D78] ml-[10px]" />
                 </div>
             )}
-            {message && <p>{message}</p>}
+            {message && <p>{message}</p>}   
         </div>
     )
 }

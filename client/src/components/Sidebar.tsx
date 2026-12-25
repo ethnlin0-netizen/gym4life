@@ -19,8 +19,8 @@ function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                 <button aria-pressed={activeTab === 'exercises'} className="text-white text-[36px] aria-pressed:text-[#02ECF6]" style={{ fontFamily: 'Oswald' }} onClick={() => onTabChange('exercises')}>Exercises</button>
                 <button aria-pressed={activeTab === 'history'} className="text-white text-[36px] aria-pressed:text-[#02ECF6]" style={{ fontFamily: 'Oswald' }} onClick={() => onTabChange('history')}>History</button>
                 <button aria-pressed={activeTab === 'progress'} className="text-white text-[36px] aria-pressed:text-[#02ECF6]" style={{ fontFamily: 'Oswald' }} onClick={() => onTabChange('progress')}>Progress</button>
-                <p className="text-center text-[#7A7575] text-[28px]" style={{ fontFamily: 'Oswald' }}>Account</p>
-                <button className="text-white text-[36px]" style={{ fontFamily: 'Oswald' }} onClick={() => onTabChange('settings')}>Settings</button>
+                {/*<p className="text-center text-[#7A7575] text-[28px]" style={{ fontFamily: 'Oswald' }}>Account</p>*/}
+                {/*<button className="text-white text-[36px]" style={{ fontFamily: 'Oswald' }} onClick={() => onTabChange('settings')}>Settings</button>*/}
                 <button className="text-white text-[36px]" style={{ fontFamily: 'Oswald' }} onClick={() => {
                     auth?.logout()
                     navigate('/')
