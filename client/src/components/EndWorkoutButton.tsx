@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import { useAuth } from '../context/AuthContext'
 
 interface EndWorkoutButtonProps {
@@ -22,7 +23,7 @@ function EndWorkoutButton({ workoutId, onEnded }: EndWorkoutButtonProps) {
         setIsEnding(true)
         try {
             await axios.put(
-                `http://localhost:5000/api/workouts/${workoutId}`,
+                `${API_URL}/workouts/${workoutId}`,
                 { status: 'completed' },
                 { headers: { Authorization: `Bearer ${auth?.token}` }}
             )

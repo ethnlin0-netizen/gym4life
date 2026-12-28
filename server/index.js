@@ -31,7 +31,7 @@ const authLimiter = rateLimit({
 })
 
 app.set('trust proxy', 1)
-app.use(cors({ origin: 'http://localhost:5173' }))
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }))
 app.use(express.json())
 app.use('/api', limiter)
 app.use('/api/auth', authLimiter, authRoutes)

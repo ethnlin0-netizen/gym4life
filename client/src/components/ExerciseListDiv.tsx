@@ -10,6 +10,7 @@ import type { Workout } from '../types/Workout'
 import type { Exercise } from '../types/Exercise'
 import ExerciseCard from './ExerciseCard'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import { X, Search, ChevronRight } from 'lucide-react'
 
 interface ExerciseListDivProps{
@@ -44,7 +45,7 @@ function ExerciseListDiv({ workoutId, onExerciseAdded, onClose }: ExerciseListDi
     useEffect(() => {
         async function fetchExercises() {
             try {
-                const res = await axios.get<Exercise[]>('http://localhost:5000/api/exercises')
+                const res = await axios.get<Exercise[]>(`${API_URL}/exercises`)
                 setAllExercises([...res.data].sort((a, b) => a.name.localeCompare(b.name)))
             } catch {
                 setMessage('Could not load exercises')

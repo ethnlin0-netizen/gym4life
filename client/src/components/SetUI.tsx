@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import { Plus, Trash2, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import type { Workout, SetEntry } from '../types/Workout'
@@ -62,7 +63,7 @@ function SetUi({ workoutId, exerciseId, exerciseName, initialSets, onSaved, onCl
         setIsSaving(true)
         try {
             const res = await axios.put<Workout>(
-                `http://localhost:5000/api/workouts/${workoutId}/exercises/${exerciseId}`,
+                `${API_URL}/workouts/${workoutId}/exercises/${exerciseId}`,
                 { sets: updatedSets },
                 { headers: { Authorization: `Bearer ${auth.token}` } },
             )

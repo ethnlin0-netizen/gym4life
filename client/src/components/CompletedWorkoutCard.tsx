@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 
 interface CompletedWorkoutCardProps{
     workout: Workout
@@ -30,7 +31,7 @@ function CompletedWorkoutCard({ workout, onDeleted, compact = false }: Completed
 
         setIsDeleting(true)
         try {
-            await axios.delete(`http://localhost:5000/api/workouts/${workout._id}`, {
+            await axios.delete(`${API_URL}/workouts/${workout._id}`, {
                 headers: { Authorization: `Bearer ${auth.token}` }
             })
             onDeleted(workout._id)

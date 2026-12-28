@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext.tsx'
 import type { Workout } from '../types/Workout'
 import { Plus } from 'lucide-react'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 
 interface EmptyWorkoutCardProps {
     onWorkoutCreated: (workout: Workout) => void
@@ -37,7 +38,7 @@ function EmptyWorkoutCard({ onWorkoutCreated }: EmptyWorkoutCardProps) {
         setMessage('')
         setIsCreating(true)
         try{
-            const res = await axios.post('http://localhost:5000/api/workouts',
+            const res = await axios.post(`${API_URL}/workouts`,
                 {name: workoutName.trim()},
                 {headers: {Authorization: `Bearer ${auth?.token}` } }
             )

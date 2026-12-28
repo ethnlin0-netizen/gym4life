@@ -5,6 +5,7 @@ import ActiveWorkoutCard from './ActiveWorkoutCard'
 import CompletedWorkoutCard from './CompletedWorkoutCard'
 import type { Workout } from '../types/Workout'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import { Dumbbell, Layers, CalendarDays, LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
@@ -25,7 +26,7 @@ function Home() {
                 return
             }
             try {
-                const res = await axios.get('http://localhost:5000/api/workouts/active', {
+                const res = await axios.get(`${API_URL}/workouts/active`, {
                     headers: { Authorization: `Bearer ${auth?.token}` }
                 })
                 setWorkout(res.data ?? null)
@@ -48,7 +49,7 @@ function Home() {
             }
             setIsLoadingRecent(true)
             try {
-                const res = await axios.get<Workout[]>('http://localhost:5000/api/workouts', {
+                const res = await axios.get<Workout[]>(`${API_URL}/workouts`, {
                     headers: { Authorization: `Bearer ${auth.token}` }
                 })
                 if(!cancelled) {

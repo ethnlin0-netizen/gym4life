@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { useState, useEffect } from 'react'
 import type { Workout } from '../types/Workout'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import CompletedWorkoutCard from './CompletedWorkoutCard'
 import { Search } from 'lucide-react'
 
@@ -24,7 +25,7 @@ function History() {
             }
             setIsLoading(true)
             try {
-                const res = await axios.get<Workout[]>('http://localhost:5000/api/workouts', {
+                const res = await axios.get<Workout[]>(`${API_URL}/workouts`, {
                     headers: { Authorization: `Bearer ${auth?.token}` } 
                 })
                 if(!cancelled) {

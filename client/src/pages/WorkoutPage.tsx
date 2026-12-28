@@ -8,6 +8,7 @@ import ExerciseListDiv from '../components/ExerciseListDiv'
 import SetUI from '../components/SetUI'
 import { ArrowLeft, Plus, Clipboard, Circle } from 'lucide-react'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import Sidebar from "../components/Sidebar"
 import { exercises, getAssetUrl, normalizeSearchText } from '@bryllim/workout-guide'
 import Body from "@mjcdev/react-body-highlighter"
@@ -68,7 +69,7 @@ function WorkoutPage() {
                 return
             }
             try {
-                const res = await axios.get(`http://localhost:5000/api/workouts/${id}`, {
+                const res = await axios.get(`${API_URL}/workouts/${id}`, {
                     headers: { Authorization: `Bearer ${auth?.token}` }
                 })
                 setWorkout(res.data ?? null)
@@ -115,7 +116,7 @@ function WorkoutPage() {
         setIsSavingNote(true)
         try {
             const res = await axios.put<Workout>(
-                `http://localhost:5000/api/workouts/${workout._id}`,
+                `${API_URL}/workouts/${workout._id}`,
                 { notes: [...workout.notes, newNote] },
                 { headers: { Authorization: `Bearer ${auth.token}` } }
             )
@@ -160,7 +161,7 @@ function WorkoutPage() {
 
         setDeletingExerciseId(exerciseId)
         try {
-            await axios.delete(`http://localhost:5000/api/workouts/${workout._id}/exercises/${exerciseId}`, {
+            await axios.delete(`${API_URL}/workouts/${workout._id}/exercises/${exerciseId}`, {
                 headers: { Authorization: `Bearer ${auth.token}` }
             })
             // Keep the loaded exercise details and remove only the deleted entry.

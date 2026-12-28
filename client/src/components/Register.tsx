@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.tsx'
 
@@ -36,7 +37,7 @@ function Register() {
 
         //send post request to backend with user fields
         try {
-            const response = await axios.post('http://localhost:5000/api/auth/register', {
+            const response = await axios.post(`${API_URL}/auth/register`, {
                 firstName,
                 lastName,
                 email,

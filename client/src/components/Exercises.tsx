@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import { Search, ChevronRight, X } from 'lucide-react'
 import type { Exercise } from '../types/Exercise'
 import ExerciseDetails from './ExerciseDetails'
@@ -35,7 +36,7 @@ function Exercises() {
             setIsLoading(true)
             setMessage('')
             try {
-                const res = await axios.get<Exercise[]>('http://localhost:5000/api/exercises')
+                const res = await axios.get<Exercise[]>(`${API_URL}/exercises`)
                 if(!cancelled) setAllExercises([...res.data].sort((a, b) => a.name.localeCompare(b.name)))
             } catch {
                 if(!cancelled) setMessage('Could not load exercises. Please try again.')

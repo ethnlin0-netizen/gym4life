@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { API_URL } from '../utils/api'
 import type { Exercise } from '../types/Exercise'
 import type { Workout } from '../types/Workout'
 import { useState } from 'react'
@@ -20,7 +21,7 @@ function ExerciseCard({ exercise, workoutId, onExerciseAdded, exerciseType, onBa
     async function handleAdd() {
         if(!workoutId || !onExerciseAdded) return
         try{
-            const res = await axios.post(`http://localhost:5000/api/workouts/${workoutId}/exercises`,
+            const res = await axios.post(`${API_URL}/workouts/${workoutId}/exercises`,
                 { exerciseId: exercise._id, sets: [] },
                 { headers: { Authorization: `Bearer ${auth?.token}` }}
             )
