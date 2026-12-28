@@ -89,8 +89,8 @@ function Register() {
                 />
                 <input
                     type="text"
-                    aria-label="Login"
-                    placeholder="Login"
+                    aria-label="Username"
+                    placeholder="Username"
                     autoComplete="username"
                     className={inputStyle}
                     required

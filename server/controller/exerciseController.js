@@ -1,5 +1,7 @@
 import Exercise from '../models/Exercise.js'
 
+const isValidId = id => typeof id === 'string' && /^[a-f\d]{24}$/i.test(id)
+
 //GET /api/exercises - for the search and browse exercise list
 export const searchExercises = async (req, res) => {
     try {
@@ -13,7 +15,11 @@ export const searchExercises = async (req, res) => {
 
 export const getExercise = async (req, res) => {
     try {
-        const thisExercise = await Exercise.findById(req.params.id)
+        const { id } = req.params
+        if (!isValidId(id)) {
+            return res.status(400).json({ message: 'Invalid exercise ID' })
+        }
+        const thisExercise = await Exercise.findById(id)
         if(!thisExercise) {
             return res.status(404).json({ message: 'Exercise not found'})
         }

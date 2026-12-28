@@ -5,10 +5,12 @@ import ActiveWorkoutCard from './ActiveWorkoutCard'
 import CompletedWorkoutCard from './CompletedWorkoutCard'
 import type { Workout } from '../types/Workout'
 import axios from 'axios'
-import { Dumbbell, Layers, CalendarDays } from 'lucide-react'
+import { Dumbbell, Layers, CalendarDays, LogOut } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 function Home() {
     const auth = useAuth()
+    const navigate = useNavigate()
     const [workout, setWorkout] = useState<Workout | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [recentCompleted, setRecentCompleted] = useState<Workout[] | null>([])
@@ -67,12 +69,29 @@ function Home() {
     const lastSession = recentCompleted?.[0]
 
     return(
-        <div className="mx-auto max-w-[1250px] px-[25px] py-[35px] lg:px-[45px] text-[#D0B1FC]" style={{ fontFamily: 'Oswald' }}>
+        <div className="w-full mx-auto max-w-[1250px] px-[16px] pt-[calc(88px_+_env(safe-area-inset-top))] pb-[25px] lg:px-[45px] lg:pt-[25px] text-[#D0B1FC]" style={{ fontFamily: 'Oswald' }}>
             <header className="flex flex-wrap items-end justify-between gap-[20px] mb-[30px]">
+                <div className="fixed inset-x-0 top-0 z-40 flex h-[calc(64px_+_env(safe-area-inset-top))] items-center justify-between border-b border-[#41235C]/60 bg-[#12061F] bg-linear-to-r from-[#170035] to-[#0A0019] px-[16px] pt-[env(safe-area-inset-top)] lg:hidden">
+                    <p className="text-[32px] leading-none font-bold italic tracking-[-1px] text-white">
+                        GYM<span className="text-[#02ECF6]">4</span>LIFE
+                    </p>
+                    <button
+                        type="button"
+                        aria-label="Log out"
+                        className="flex w-[44px] h-[44px] shrink-0 items-center justify-center rounded-[8px] text-[#D0B1FC] hover:bg-[#41235C]/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02ECF6]"
+                        onClick={() => {
+                            auth?.logout()
+                            navigate('/')
+                        }}
+                    >
+                        <LogOut size={28} aria-hidden="true" />
+                    </button>
+                </div>
+
                 <div>
                     <p className="text-[12px] tracking-[3px] uppercase text-[#02ECF6]" style={{ fontFamily: 'Orbitron' }}>Your training space</p>
                     <h1 className="mt-[10px] text-[38px] lg:text-[48px] leading-tight text-white">Welcome back, {auth?.username}.</h1>
-                    <p className="mt-[10px] text-[18px] text-[#B2A2CF]">Build your session. Log your sets. Keep moving forward.</p>
+                    <p className="mt-[10px] text-[18px] text-[#B2A2CF]">Make today count.</p>
                 </div>
                 <span className="rounded-full border border-[#41235C] bg-[#D0B1FC]/5 px-[15px] py-[8px] text-[14px]">
                     {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}

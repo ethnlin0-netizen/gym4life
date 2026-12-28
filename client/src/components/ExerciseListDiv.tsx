@@ -62,42 +62,42 @@ function ExerciseListDiv({ workoutId, onExerciseAdded, onClose }: ExerciseListDi
     const categories = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core']
 
     return (
-        <div className="w-[750px] h-[700px] bg-[#12061F] border border-[#41235C] rounded-[12px]" style={{ fontFamily: 'Oswald' }}>
+        <div className="flex flex-col w-[calc(100%-24px)] max-w-[750px] h-[700px] max-h-[85dvh] p-[16px] lg:p-0 bg-[#12061F] border border-[#41235C] rounded-[12px]" style={{ fontFamily: 'Oswald' }}>
             {message && <p role="alert" className="px-[20px] pt-[15px] text-[#FF2D78]">{message}</p>}
-            <div className="flex">
-                <h1 className="text-[40px] text-[#F3C47E] ml-[30px] mt-[15px]">Add Exercise</h1>
+            <div className="flex shrink-0 justify-between lg:justify-start">
+                <h1 className="text-[20px] lg:text-[40px] text-[#F3C47E] ml-0 lg:ml-[30px] mt-[15px]">Add Exercise</h1>
                 <button onClick={onClose} aria-label="Exit">
-                    <X size={40} className="text-[#D0B1FC] mt-[20px] ml-[475px]" />
+                    <X size={40} className="text-[#D0B1FC] mt-[20px] ml-0 lg:ml-[475px]" />
                 </button>
             </div>
-            <p className="text-[20px] text-[#D0B1FC] ml-[30px]">Search for an exercise or browse by category.</p>
-            <div className="flex w-[690px] h-[50px] border border-[#41235C] rounded-[16px] ml-[30px] mt-[15px] text-[16px] text-[#D0B1FC]">
+            <p className="shrink-0 text-[14px] lg:text-[20px] text-[#D0B1FC] lg:ml-[30px]">Search for an exercise or browse by category.</p>
+            <div className="flex w-full lg:w-[690px] h-[50px] border border-[#41235C] rounded-[16px] ml-0 lg:ml-[30px] shrink-0 mt-[15px] text-[16px] text-[#D0B1FC]">
                 <Search size={20} className="text-[#D0B1FC] mt-[15px] ml-[15px]"/>
                 <input
-                    className="ml-[5px] w-[630px] focus:outline-none"
+                    className="ml-[5px] min-w-0 flex-1 lg:flex-none lg:w-[630px] focus:outline-none"
                     type="text"
                     placeholder="Search exercises..."
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
                 />
             </div>
-            <div className="flex gap-x-[10px] text-[16px] mt-[15px] ml-[30px]">
+            <div className="flex shrink-0 gap-x-[10px] text-[16px] mt-[15px] lg:ml-[30px] overflow-x-auto lg:overflow-x-visible [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
                 {categories.map(category => (
                     <button
                         key={category}
                         onClick={() => setActiveTab(category)}
-                        className={activeTab === category ? "border rounded-[20px] w-[90px] h-[40px] border-[#E7AD4E] bg-[#E7AD4E]/10 hover:bg-[#E7AD4E]/15 transition-colors text-[#E7AD4E]" : "border rounded-[20px] w-[90px] h-[40px] border-[#41235C] text-[#D0B1FC] border-[#41235C] hover:bg-[#41235C]/70 transition-colors"}
+                        className={activeTab === category ? "shrink-0 border rounded-[20px] w-[90px] h-[40px] border-[#E7AD4E] bg-[#E7AD4E]/10 hover:bg-[#E7AD4E]/15 transition-colors text-[#E7AD4E]" : "shrink-0 border rounded-[20px] w-[90px] h-[40px] border-[#41235C] text-[#D0B1FC] border-[#41235C] hover:bg-[#41235C]/70 transition-colors"}
                     >
                         {category}
                     </button>
                 ))}
                 {/*<button onClick={() => setActiveTab('Cardio')}>Cardio</button>*/}
             </div>
-            <div className="grid mt-[15px] gap-y-[10px] max-h-[400px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
+            <div className="grid flex-1 min-h-0 content-start mt-[15px] gap-y-[10px] lg:max-h-[400px] pb-[16px] lg:pb-0 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
                 {filteredExercises.map((exercise) => (
                     <div className="
-                        bg-[#D0B1FC]/5 ml-[30px] border border-[#41235C] 
-                        rounded-[12px] w-[660px] h-[60px] hover:bg-[#41235C]/10 transition-colors" 
+                        bg-[#D0B1FC]/5 ml-0 lg:ml-[30px] border border-[#41235C] 
+                        rounded-[12px] w-full lg:w-[660px] min-h-[60px] lg:h-[60px] hover:bg-[#41235C]/10 transition-colors" 
                         key={exercise._id} 
                         onClick={() => {
                             setSelectedExercise(exercise)
@@ -108,7 +108,7 @@ function ExerciseListDiv({ workoutId, onExerciseAdded, onClose }: ExerciseListDi
                                 <p className="ml-[15px] mt-[7px] text-[#FFFFFF] text-[14px]">{exercise.name}</p>
                                 <p className="ml-[15px] text-[#D0B1FC] text-[12px]">{getCategoryForExercise(exercise)}</p>
                             </div>
-                            <ChevronRight size={25} className="text-[#D0B1FC] ml-[450px] mt-[18px]" />
+                            <ChevronRight size={25} className="text-[#D0B1FC] ml-auto lg:ml-[450px] shrink-0 mt-[18px]" />
                         </div>
                     </div>
                 ))}
@@ -118,6 +118,11 @@ function ExerciseListDiv({ workoutId, onExerciseAdded, onClose }: ExerciseListDi
                 className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 transition-opacity duration-300 ${
                     showExerciseCard ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
+                onClick={(e) => {
+                    if(e.target === e.currentTarget) {
+                        setShowExerciseCard(false)
+                    }
+                }}
             >
                 {showExerciseCard && (
                     <ExerciseCard

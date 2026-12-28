@@ -5,11 +5,6 @@ import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { X, ChevronRight } from 'lucide-react'
 
-interface SetInput{
-    weight: number
-    reps: number
-}
-
 interface ExerciseCardProps{
     exercise: Exercise
     workoutId?: string
@@ -37,16 +32,24 @@ function ExerciseCard({ exercise, workoutId, onExerciseAdded, exerciseType, onBa
     }
 
     return (
-        <div className="w-[400px] h-[550px] border border-[#801454] bg-[#170035]" style={{ fontFamily: 'Orbitron' }}>
-            <div className="flex justify-between">
-                <h1 className="text-[16px] text-[#75569A] mt-[20px] ml-[20px]">{exerciseType.toUpperCase()}</h1>
-                <button onClick={onBack} aria-label="Back">
-                    <X size={30} className="text-[#D0B1FC] mt-[20px] ml-[240px]" />
+        <div className="relative flex flex-col w-[calc(100%_-_32px)] max-w-[320px] aspect-[8/11] max-h-[85dvh] shrink-0 overflow-y-auto pb-[12px] border border-[#801454] bg-[#170035] [scrollbar-width:thin] [scrollbar-color:#41235C_transparent] lg:block lg:w-[400px] lg:max-w-none lg:h-[550px] lg:aspect-auto lg:max-h-none lg:overflow-visible lg:pb-0" style={{ fontFamily: 'Orbitron' }}>
+            {/* Cyan top corners */}
+            <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 size-5 border-l-2 border-t-2 border-[#00f5ff]" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 z-10 size-5 border-r-2 border-t-2 border-[#00f5ff]" />
+
+            {/* Pink-red bottom corners */}
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-10 size-5 border-b-2 border-l-2 border-[#ff2d78]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 z-10 size-5 border-b-2 border-r-2 border-[#ff2d78]" />
+
+            <div className="flex shrink-0 justify-between">
+                <h1 className="text-[12px] text-[#75569A] mt-[16px] ml-[16px] lg:text-[16px] lg:mt-[20px] lg:ml-[20px]">{exerciseType.toUpperCase()}</h1>
+                <button onClick={onBack} aria-label="Back" className="flex w-[44px] h-[44px] shrink-0 items-center justify-center lg:block lg:w-auto lg:h-auto lg:shrink">
+                    <X size={30} className="w-[24px] h-[24px] text-[#D0B1FC] lg:w-[30px] lg:h-[30px] lg:mt-[20px] lg:ml-[240px]" />
                 </button>
             </div>
-            <p className="text-[30px] text-[#FFFFFF] ml-[20px] font-bold text-shadow-lg text-shadow-[#5D0E49]">{exercise.name.toUpperCase()}</p>
-            <div className="mt-[10px] bg-[#801454]/30 w-[400px] h-[1px] mx-auto" />
-            <div className="relative isolate mt-[15px] ml-[20px] border border-[#00f5ff]/25 bg-[#0a001a] w-[360px] h-[200px] overflow-hidden">
+            <p className="shrink-0 mx-[16px] text-[22px] text-[#FFFFFF] break-words font-bold text-shadow-lg text-shadow-[#5D0E49] lg:ml-[20px] lg:mr-0 lg:text-[30px] lg:break-normal">{exercise.name.toUpperCase()}</p>
+            <div className="shrink-0 mt-[8px] bg-[#801454]/30 w-full h-[1px] mx-auto lg:mt-[10px] lg:w-[400px]" />
+            <div className="relative isolate shrink-0 mt-[12px] mx-[16px] aspect-[9/5] border border-[#00f5ff]/25 bg-[#0a001a] overflow-hidden lg:mt-[15px] lg:ml-[20px] lg:mr-0 lg:w-[360px] lg:h-[200px] lg:aspect-auto">
                 <img
                     src={exercise.image}
                     alt={`${exercise.name} demonstration`}
@@ -64,20 +67,20 @@ function ExerciseCard({ exercise, workoutId, onExerciseAdded, exerciseType, onBa
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0px,transparent_2px,rgba(0,0,0,0.15)_2px,rgba(0,0,0,0.15)_4px)]"
                 />
-                
+
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0A0019] via-transparent to-transparent" />
-                <p className="absolute bottom-[15px] left-[15px] text-[#02ECF6] text-[12px]">FORM PREVIEW</p>
+                <p className="absolute bottom-[12px] left-[12px] text-[#02ECF6] text-[10px] lg:bottom-[15px] lg:left-[15px] lg:text-[12px]">FORM PREVIEW</p>
             </div>
-            <div className="mt-[15px] ml-[20px] border border-[#3D0A2F] bg-[#0A0019] w-[360px] h-[160px]">
-                                <p className="text-[#B2A2CF] text-[13px] mt-[15px] ml-[15px] mr-[15px]">{exercise.description}</p>
+            <div className="flex-1 min-h-[64px] mt-[12px] mx-[16px] overflow-y-auto border border-[#3D0A2F] bg-[#0A0019] p-[12px] [scrollbar-width:thin] [scrollbar-color:#41235C_transparent] lg:mt-[15px] lg:ml-[20px] lg:mr-0 lg:w-[360px] lg:h-[160px] lg:overflow-visible lg:p-0">
+                <p className="text-[#B2A2CF] text-[11px] leading-relaxed break-words lg:text-[13px] lg:leading-normal lg:mt-[15px] lg:mx-[15px]">{exercise.description}</p>
             </div>
             {workoutId && onExerciseAdded && (
-                <div className="mt-[10px] ml-[20px] flex" onClick={handleAdd}>
-                    <p className="text-[#FF2D78] text-[12px]">ADD TO WORKOUT</p>
-                    <ChevronRight size={15} className="text-[#FF2D78] ml-[10px]" />
-                </div>
+                <button type="button" className="flex shrink-0 items-center min-h-[44px] mt-[8px] mx-[16px] text-left lg:-mt-[25px] lg:ml-[30px] lg:mr-0 lg:min-h-0" onClick={handleAdd}>
+                    <span className="text-[#FF2D78] text-[10px] lg:text-[12px]">ADD TO WORKOUT</span>
+                    <ChevronRight size={15} className="text-[#FF2D78] ml-[8px] lg:ml-[10px]" />
+                </button>
             )}
-            {message && <p>{message}</p>}   
+            {message && <p role="alert" className="shrink-0 mx-[16px] mt-[8px] text-[11px] text-[#FF2D78] lg:mx-0 lg:mt-0 lg:text-[16px]">{message}</p>}
         </div>
     )
 }

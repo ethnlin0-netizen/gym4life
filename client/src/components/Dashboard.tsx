@@ -13,7 +13,7 @@ function Dashboard() {
     return (
         <div className="flex h-screen bg-gradient-to-b from-[#11001C] from-[50%] to-[#1D104E]">
             <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
-            <div className="w-4/5 min-w-0 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
+            <div className="w-full lg:w-4/5 min-w-0 overflow-y-auto pb-[80px] lg:pb-0 [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]">
                 {activeTab === 'home' && <Home />}
                 {activeTab === 'exercises' && <Exercises />}
                 {activeTab === 'history' && <History />}

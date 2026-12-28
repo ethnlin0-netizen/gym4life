@@ -34,7 +34,25 @@ function WorkoutPage() {
         Core: ['abs', 'obliques'],
     }
     const nameExceptions: Record<string, string> = {
-        'Back Squat': 'Squat',
+        'Barbell Back Squat': 'Squat',
+        'Barbell Bench Press': 'Bench Press',
+        'Barbell Curl': 'EZ-Bar Curl',
+        'Incline Dumbbell Bench Press': 'Incline Dumbbell Press',
+        'Chest Press': 'Machine Chest Press',
+        'Chest Press Machine': 'Machine Chest Press',
+        'Pec Deck Fly': 'Pec Deck',
+        'Cable Chest Fly': 'Cable Fly',
+        'Barbell Overhead Press': 'Overhead Press',
+        'Dumbbell Overhead Press': 'Standing Dumbbell Press',
+        'Bar Tricep Pushdown': 'Tricep Pushdown',
+        'Dumbbell Lateral Raise': 'Lateral Raise',
+        'Seated Row': 'Seated Cable Row',
+        'Dumbbell Row': 'One-Arm Dumbbell Row',
+        'Dumbbell Curl': 'Bicep Curl',
+        'Reverse Wrist Curl': 'Wrist Extension',
+        'Lunges': 'Forward Lunge',
+        'Hamstring Curl': 'Leg Curl',
+        'Leg Raise': 'Lying Leg Raise',
     }
     const [gender, setGender] = useState<'male' | 'female'>('male')
     const [note, setNote] = useState<string>('')
@@ -217,65 +235,75 @@ function WorkoutPage() {
                 activeTab=""
                 onTabChange={(tab) => navigate('/dashboard', { state: { tab } })} 
             />
-            <div className="w-4/5 overflow-y-auto">
+            <div className="w-full min-w-0 lg:w-4/5 overflow-y-auto pb-[120px] lg:pb-0">
                 {isLoading ? null : workout == null ? (
                     <div>
                         <p>This does not exist.</p> 
                         <button onClick={goBack}>Back</button>
                     </div>
                 ) : (
-                    <div className="ml-[10px] mt-[20px]" style={{ fontFamily: 'Oswald' }}>
+                    <div className="px-[10px] mt-[20px] lg:px-0 lg:ml-[10px]" style={{ fontFamily: 'Oswald' }}>
 
-                        <div className="flex items-start">
+                        <div className="flex flex-col items-stretch lg:flex-row lg:items-start">
                             {/* Header Row */}
                             <div className="flex flex-col">
 
                                 <div className="flex items-start">
                                     <button onClick={goBack} aria-label="Back">
-                                        <ArrowLeft size={40} className="mt-[20px] text-[#D0B1FC]" />
+                                        <ArrowLeft size={40} className="mt-[10px] md:mt-[20px] text-[#D0B1FC]" />
                                     </button>
+                                    
                                     <div className="flex flex-col ml-[20px]">
-                                        <h1 className="text-[40px] text-left text-[#E7AD4E] mt-[10px]">Today's Session</h1>
-                                        <p className="text-[30px] text-[#D0B1FC]">{workout.name}</p>
+                                        <h1 className="text-[30px] lg:text-[40px] text-left text-[#E7AD4E] mt-[10px]">Today's Session</h1>
+                                        <p className="-ml-[50px] md:ml-0 text-[30px] text-[#D0B1FC]">{workout.name}</p>
                                         {workout.status === 'active' && (
                                             <button
                                                 onClick={() => setShowExerciseList(true)}
-                                                className="flex items-center justify-center py-3 mt-[20px] rounded-[12px] border border-dashed border-[#41235C] text-[#D0B1FC] text-[20px] hover:bg-[#392572]/30 transition-colors"
+                                                className="-ml-[50px] lg:ml-0 hidden lg:flex items-center justify-center py-2 md:py-3 mt-[20px] rounded-[12px] border border-dashed border-[#D0B1FC] text-[#D0B1FC] text-[20px] hover:bg-[#392572]/30 transition-colors"
                                             >
                                                 <Plus size={24} />
                                                 Add Exercise
                                             </button>
                                         )}
                                     </div>
-                                    <div className="ml-[300px] mt-[20px]">
+                                    <div className="ml-[50px] lg:ml-[300px] mt-[20px]">
                                         {workout.status === 'active' && <EndWorkoutButton workoutId={id!} onEnded={goBack}/>}
                                     </div>
                                 </div>
-
+                                {workout.status === 'active' && (
+                                    <button
+                                        onClick={() => setShowExerciseList(true)}
+                                        className="flex lg:hidden items-center justify-center w-[calc(100vw-20px)] py-2 mt-[20px] rounded-[12px] border border-dashed border-[#D0B1FC] text-[#D0B1FC] text-[20px] hover:bg-[#392572]/30 transition-colors"
+                                    >
+                                        <Plus size={24} />
+                                        Add Exercise
+                                    </button>
+                                )}
                                 {/* List the exercises here*/}
                                 {exerciseMessage && <p role="alert" className="ml-[60px] mt-[15px] text-[#FF2D78]">{exerciseMessage}</p>}
-                                <div className="w-[725px] max-h-[70vh] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]" style={{ fontFamily: "Orbitron" }}>
+                                <div className="w-full min-w-0 lg:w-auto max-h-[70vh] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#41235C_transparent]" style={{ fontFamily: "Orbitron" }}>
                                     {workout.exercises.map((item, index) => {
-                                        const icon = getExerciseIcon(item.exercise.name)
+                                        const icon = getExerciseIcon(item.exercise.name) ?? item.exercise.image
 
                                         return (
-                                        <div className={`mt-[15px] w-[650px] min-h-[100px] border
-                                        ml-[60px] p-[15px] flex items-start gap-x-[20px] ${getExerciseColor(item.exercise.musclesWorked)}`}
+                                        <div className={`mt-[15px] grid w-full min-h-[100px] grid-cols-[28px_88px_minmax(0,1fr)_44px]
+                                        items-center gap-x-[8px] rounded-[14px] border p-[12px] [font-family:Oswald] max-lg:border-[#41235C]
+                                        lg:ml-[60px] lg:flex lg:w-[650px] lg:items-start lg:gap-x-[20px] lg:rounded-none lg:p-[15px] lg:[font-family:Orbitron] ${getExerciseColor(item.exercise.musclesWorked)}`}
                                         key={item._id}>
-                                            <div className="flex items-center justify-center w-[25px] h-[25px] shrink-0 rounded-full border border-[#E7AD4E] bg-[#E7AD4E]/10 text-[#E7AD4E] text-[16px]">
+                                            <div className="col-start-1 row-start-1 row-span-2 flex items-center justify-center w-[28px] h-[28px] shrink-0 rounded-full border border-[#E7AD4E] bg-[#E7AD4E] text-[#12061F] text-[16px] font-semibold lg:w-[25px] lg:h-[25px] lg:bg-[#E7AD4E]/10 lg:text-[#E7AD4E] lg:font-normal">
                                                 {index + 1}
                                             </div>
                                             {icon && (
                                                 <img
                                                     src={icon}
                                                     alt=""
-                                                    className="w-[80px] h-[80px] object-contain shrink-0 mt"
+                                                    className="col-start-2 row-start-1 row-span-2 w-[88px] h-[80px] object-contain shrink-0 border-r border-[#75569A] pr-[8px] lg:w-[80px] lg:border-0 lg:pr-0"
                                                 />
                                             )}
-                                            <div className="flex-1 min-w-0">
-                                            <p className="text-[#FFFFFF] text-[20px] font-bold text-shadow-lg text-shadow-[#5D0E49]" style={{ textTransform: "uppercase" }}>{item.exercise.name}</p>
+                                            <div className="col-start-3 row-start-1 min-w-0 lg:flex-1">
+                                            <p className="text-[#FFFFFF] text-[22px] leading-tight break-words lg:text-[20px] lg:leading-normal font-bold text-shadow-lg text-shadow-[#5D0E49]" style={{ textTransform: "uppercase" }}>{item.exercise.name}</p>
                                             {item.sets.length > 0 && (
-                                                <div className="mt-[10px] text-[#02ECF6] text-[16px]">
+                                                <div className="mt-[10px] text-[#02ECF6] text-[12px] break-words lg:text-[16px]">
                                                     {item.sets.map((set, index) => (
                                                         <p key={index} className="mt-[5px]">
                                                             Set {index + 1}: {set.reps ?? '—'} reps | Weight (lbs): {set.weight ?? '—'}
@@ -284,45 +312,46 @@ function WorkoutPage() {
                                                 </div>
                                             )}
                                             </div>
-                                            <div className="flex flex-col items-start w-[120px] shrink-0">
+                                            <div className="contents lg:flex lg:flex-col lg:items-start lg:w-[120px] lg:shrink-0">
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleCompleted(item._id)}
                                                     disabled={workout.status !== 'active'}
                                                     aria-label={`${completedExercises.includes(item._id) ? 'Mark incomplete' : 'Mark completed'}: ${item.exercise.name}`}
                                                     aria-pressed={completedExercises.includes(item._id)}
-                                                    className="flex items-center gap-x-[8px] min-h-[30px]"
+                                                    className="col-start-4 row-start-1 flex items-center justify-center gap-x-[8px] w-[44px] h-[44px] self-start lg:w-auto lg:h-auto lg:min-h-[30px] lg:self-auto lg:justify-start"
                                                 >
                                                     <span className={completedExercises.includes(item._id)
-                                                        ? "flex items-center justify-center w-[20px] h-[20px] rounded-full border border-[#78D9A0] bg-[#78D9A0] text-[#12061F] text-[14px]"
-                                                        : "w-[20px] h-[20px] rounded-full border border-[#D0B1FC]"}>
+                                                        ? "flex items-center justify-center w-[24px] h-[24px] lg:w-[20px] lg:h-[20px] rounded-full border border-[#78D9A0] bg-[#78D9A0] text-[#12061F] text-[14px]"
+                                                        : "w-[24px] h-[24px] lg:w-[20px] lg:h-[20px] rounded-full border border-[#D0B1FC]"}>
                                                         {completedExercises.includes(item._id) && '✓'}
                                                     </span>
                                                     {completedExercises.includes(item._id) && (
-                                                        <span className="text-[#78D9A0] text-[14px]">Completed</span>
+                                                        <span className="hidden lg:inline text-[#78D9A0] text-[14px]">Completed</span>
                                                     )}
                                                 </button>
                                             {workout.status === 'active' && (
+                                                <div className="col-start-3 col-span-2 row-start-2 flex flex-wrap items-center gap-x-[12px] lg:contents">
                                                 <button
                                                     type="button"
                                                     onClick={() => {
                                                         setSelectedExercise(item)
                                                         setShowSetUI(true)
                                                     }}
-                                                    className="mt-[10px] rounded-[12px] border border-[#41235C] px-[15px] py-[5px] text-[#D0B1FC] hover:bg-[#392572]/30 transition-colors"
+                                                    className="min-h-[44px] text-[18px] text-[#D0B1FC] hover:bg-[#392572]/30 transition-colors lg:mt-[10px] lg:min-h-0 lg:rounded-[12px] lg:border lg:border-[#41235C] lg:px-[15px] lg:py-[5px] lg:text-[16px]"
                                                 >
                                                     Edit Sets
                                                 </button>
-                                            )}
-                                            {workout.status === 'active' && (
+                                                <span aria-hidden="true" className="h-[20px] w-px bg-[#75569A] lg:hidden" />
                                                 <button
                                                     type="button"
                                                     onClick={() => deleteExercise(item._id)}
                                                     disabled={deletingExerciseId !== null}
-                                                    className="mt-[10px] rounded-[12px] border border-[#FF2D78] px-[10px] py-[5px] text-[14px] text-[#FF2D78] hover:bg-[#FF2D78]/10 disabled:opacity-50"
+                                                    className="min-h-[44px] text-[18px] text-[#FF2D78] hover:bg-[#FF2D78]/10 disabled:opacity-50 lg:mt-[10px] lg:min-h-0 lg:rounded-[12px] lg:border lg:border-[#FF2D78] lg:px-[10px] lg:py-[5px] lg:text-[14px]"
                                                 >
                                                     {deletingExerciseId === item._id ? 'Deleting...' : 'Delete'}
                                                 </button>
+                                                </div>
                                             )}
                                             </div>
                                         </div>
@@ -331,10 +360,9 @@ function WorkoutPage() {
                                 </div>
                             </div>
 
-                            {/* Overview */}
                             <div className="flex flex-col gap-y-2">
-
-                                <div className="border border-[#41235C] w-[400px] h-[220px] ml-[40px] rounded-[12px] mt-[20px]">
+                                {/* Overview */}
+                                <div className="border border-[#41235C] w-full md:w-[400px] h-[220px] md:ml-[40px] rounded-[12px] mt-[20px]">
                                     <h1 className="text-[#D0B1FC] text-[20px] mt-[10px] ml-[30px]">Workout Overview</h1>
                                     <p className="text-[#D0B1FC] text-[20px] ml-[30px]">{workout.name}</p>
                                     <div className="w-[330px] mt-[10px] h-[1px] mx-auto bg-[#392572]" />
@@ -354,7 +382,8 @@ function WorkoutPage() {
                                     </div>
                                 </div>
                                 
-                                <div className="border border-[#41235C] w-[400px] h-[260px] ml-[40px] rounded-[12px] mt-[20px]">
+                                {/* Muscle chart */}
+                                <div className="border border-[#41235C] w-full md:w-[400px] h-[260px] md:ml-[40px] rounded-[12px] mt-[20px]">
                                     <div className="flex gap-x-[15px]">
 
                                         <div className="flex flex-col">
@@ -413,7 +442,8 @@ function WorkoutPage() {
                                     </div>
                                 </div>
                                 
-                                <div className="flex flex-col border border-[#41235C] w-[400px] h-[220px] ml-[40px] rounded-[12px] mt-[20px]">
+                                {/* Notes */}
+                                <div className="flex flex-col border border-[#41235C] w-full md:w-[400px] h-[220px] md:ml-[40px] rounded-[12px] mt-[20px]">
                                     <div className="flex shrink-0 mt-[10px] ml-[20px]">
                                         <Clipboard size={20} className="text-[#D0B1FC] mt-[5px]" />
                                         <h1 className="text-[#D0B1FC] text-[20px] ml-[5px]">Notes</h1>
@@ -452,6 +482,11 @@ function WorkoutPage() {
                             className={`fixed inset-0 z-50 flex items-center justify-center bg-black/60 transition-opacity duration-300 ${
                                 showExerciseList ? 'opacity-100' : 'opacity-0 pointer-events-none'
                             }`}
+                            onClick={(e) => {
+                                if(e.target === e.currentTarget) {
+                                    setShowExerciseList(false)
+                                }
+                            }}
                         >
                             {showExerciseList && (
                                 <ExerciseListDiv

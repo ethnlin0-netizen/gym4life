@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext.tsx'
 const inputStyle = 'min-w-0 w-full rounded-[9px] border border-transparent bg-[#37083E] px-[14px] py-[11px] text-[14px] text-white placeholder:text-[#EAD8F4] focus:border-[#00BFFF] focus:outline-1 focus:outline-[#00BFFF]'
 
 function Login() {
-    const [login, setLogin] = useState('')
+    const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [message, setMessage] = useState('')
     const navigate = useNavigate()
@@ -17,7 +17,7 @@ function Login() {
 
         try {
             const response = await axios.post('http://localhost:5000/api/auth/login', {
-                login,
+                email,
                 password
             })
 
@@ -26,7 +26,7 @@ function Login() {
 
         } catch(error) {
             setMessage(axios.isAxiosError(error) ? error.response?.data?.message || 'Server error, please try again' : 'Server error, please try again')
-            setLogin('')
+            setEmail('')
             setPassword('')
         }
     }
@@ -35,14 +35,14 @@ function Login() {
         <div>
             <form onSubmit={handleSubmit} className="grid gap-[10px]">
                 <input
-                    type="text"
-                    aria-label="Login"
-                    placeholder="Login"
+                    type="email"
+                    aria-label="Email"
+                    placeholder="Email"
                     autoComplete="username"
                     className={inputStyle}
                     required
-                    value={login}
-                    onChange={(e) => setLogin(e.target.value)}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                 />
                 <input
                     type="password"
