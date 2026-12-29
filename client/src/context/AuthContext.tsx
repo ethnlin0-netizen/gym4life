@@ -80,7 +80,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => { /
             logout()
             return
         }
-        const timeoutId = setTimeout(logout, expiry - Date.now())
+        // Browser timers cannot wait 30 days at once, so check again at least daily.
+        const expiresAt = expiry
+        let timeoutId: ReturnType<typeof setTimeout> | undefined
+        function checkExpiry() {
+            const remaining = expiresAt - Date.now()
+            if (remaining <= 0) {
+                logout()
+                return
+            }
+            timeoutId = setTimeout(checkExpiry, Math.min(remaining, 24 * 60 * 60 * 1000))
+        }
+        checkExpiry()
         return () => clearTimeout(timeoutId)
     }, [token])
 

@@ -7,6 +7,10 @@ html, body, #root {
   height: 100%;
 }
 
+html, body {
+  background-color: #100A23;
+}
+
 .notes-scrollbar {
   scrollbar-width: none;
 }
