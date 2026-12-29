@@ -11,6 +11,11 @@ html, body {
   background-color: #100A23;
 }
 
+/* Keep the custom password toggle instead of Edge's built-in eye button. */
+input[type='password']::-ms-reveal {
+  display: none;
+}
+
 .notes-scrollbar {
   scrollbar-width: none;
 }
