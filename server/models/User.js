@@ -6,10 +6,11 @@ const userSchema = new mongoose.Schema({
     email: {type: String, required: true, trim: true, lowercase: true},
     login: {type: String, required: true},
     password: {type: String, required: true},
+    tokenVersion: {type: Number, default: 0},
     date: {type: Date, default: Date.now()},
     workouts: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Workout' }],
-    //resetPasswordToken: String,
-    //resetPasswordExpires: Date,
+    resetPasswordToken: String,
+    resetPasswordExpires: Date,
     });
 
 // Also covers existing emails that were saved with capital letters.

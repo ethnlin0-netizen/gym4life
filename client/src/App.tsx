@@ -3,6 +3,7 @@ import LandingPage from './pages/LandingPage.tsx';
 import ProtectedRoute from './components/ProtectedRoute.tsx'
 import DashboardPage from './pages/DashboardPage.tsx'
 import WorkoutPage from './pages/WorkoutPage.tsx'
+import ResetPasswordPage from './pages/ResetPasswordPage.tsx'
 import { useAuth } from './context/AuthContext.tsx'
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element= {auth?.token ? <Navigate to='/dashboard' /> : <LandingPage />} />
+        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
         <Route path = "/dashboard" element={
           <ProtectedRoute>
             <DashboardPage />

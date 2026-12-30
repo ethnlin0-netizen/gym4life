@@ -1,11 +1,15 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Login from '../components/Login.tsx'
 import Register from '../components/Register.tsx'
+import ForgotPassword from '../components/ForgotPassword.tsx'
 import deadliftPreview from '../assets/deadlift-preview.png'
 import squatPreview from '../assets/squat-preview.png'
 
 const LandingPage = () => {
-    const [activeTab, setActiveTab] = useState<'register' | 'login'>('register')
+    const location = useLocation()
+    const initialTab = location.state?.tab === 'login' || location.state?.tab === 'forgot-password' ? location.state.tab : 'register'
+    const [activeTab, setActiveTab] = useState<'register' | 'login' | 'forgot-password'>(initialTab)
 
     return(
         <div className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-[#100A23] text-white" style={{ fontFamily: 'Oswald, sans-serif' }}>
@@ -39,7 +43,8 @@ const LandingPage = () => {
                         <button type="button" aria-pressed={activeTab === 'login'} className="cursor-pointer rounded-[14px] px-[10px] py-[7px] text-[#D6BBE9] transition-colors hover:bg-[#281335] focus-visible:outline-2 focus-visible:outline-[#00BFFF] aria-pressed:bg-[#DDC1F2] aria-pressed:text-[#240C35]" onClick={() => setActiveTab('login')}>Login</button>
                     </div>
                     {activeTab === 'register' && <Register />}
-                    {activeTab === 'login' && <Login />}
+                    {activeTab === 'login' && <Login onForgotPassword ={() => setActiveTab('forgot-password')}/>}
+                    {activeTab === 'forgot-password' && <ForgotPassword onBackToLogin={() => setActiveTab('login')} />}
                 </section>
             </main>
 

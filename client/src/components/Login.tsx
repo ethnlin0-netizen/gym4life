@@ -7,7 +7,11 @@ import { Eye, EyeOff } from 'lucide-react'
 
 const inputStyle = 'min-w-0 w-full rounded-[9px] border border-transparent bg-[#37083E] px-[14px] py-[11px] text-[14px] text-white placeholder:text-[#EAD8F4] focus:border-[#00BFFF] focus:outline-1 focus:outline-[#00BFFF]'
 
-function Login() {
+interface LoginProps {
+    onForgotPassword: () => void
+}
+
+function Login({ onForgotPassword }: LoginProps) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [showPassword, setShowPassword] = useState(false)
@@ -80,6 +84,16 @@ function Login() {
                     <span>Stay signed in for 30 days</span>
                 </label>
                 <button type="submit" className="col-span-full mt-[2px] cursor-pointer rounded-full bg-[#4C0871] px-[16px] py-[8px] text-[22px] font-bold text-white transition-colors hover:bg-[#650F8D] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#00BFFF]">Login</button>
+                <div className="mb-3 text-center">
+                    <button 
+                    type="button"
+                    onClick={onForgotPassword}
+                    className="cursor-pointer"
+                    style={{ color: '#fbf2c0', fontSize: '0.85rem' }}
+                    >
+                      Forgot password?
+                    </button>
+                </div>
             </form>
             {message && <p role="alert" className="mt-[12px] text-[14px] text-[#FF9DC1]">{message}</p>}
         </div>

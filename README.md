@@ -18,7 +18,7 @@ Create an account with an email address and password to try the app. Usernames a
 
 ### Training progress
 
-<img src="docs/screenshots/progress-desktop.png" alt="Training progress showing daily workout duration and the current streak" />
+<img src="docs/screenshots/progress-desktop.png" alt="Training progress showing daily workout duration and the current streak" width="320" />
 
 ## Features
 
@@ -52,6 +52,6 @@ Create an account with an email address and password to try the app. Usernames a
 - Password reset and email verification are not implemented in the available account flow.
 - Workout duration measures elapsed session time, including breaks, rather than active exercise time.
 
-## Third-party visuals
+## Third-party visuals  
 
 The interface uses Lucide icons, exercise illustrations from `@bryllim/workout-guide`, muscle diagrams from `@mjcdev/react-body-highlighter`, and exercise photographs.
