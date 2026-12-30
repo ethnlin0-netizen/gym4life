@@ -28,6 +28,7 @@ Create an account with an email address and password to try the app. Usernames a
 - **Workout history:** Review completed workouts and search by workout name, date, or notes.
 - **Progress tracking:** View daily workout duration over 7 or 30 days and track consecutive workout days.
 - **Account access:** Sign in with email and password, toggle password visibility, and optionally stay signed in for 30 days.
+- **Password recovery:** Request a reset email through Resend and choose a new password using a link that expires after one hour.
 - **Responsive interface:** Desktop navigation changes to bottom navigation on smaller screens, with layouts adapted for mobile.
 
 ## Tech stack
@@ -36,6 +37,7 @@ Create an account with an email address and password to try the app. Usernames a
 | --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, React Router, Axios |
 | Backend | Node.js, Express, Mongoose |
+| Email | Resend |
 | Database | MongoDB Atlas |
 | Authentication | JSON Web Tokens and bcrypt password hashing |
 | Deployment | DigitalOcean Droplet, Ubuntu, Nginx, PM2, Let's Encrypt |
@@ -46,11 +48,7 @@ Create an account with an email address and password to try the app. Usernames a
 - Completing a workout records its finish time. Progress calculations use the start and finish timestamps, group sessions by local calendar date, and count multiple sessions on the same day as one streak day.
 - The API validates request bodies and IDs, limits repeated requests with `express-rate-limit`, and adds security headers to Express responses with Helmet.
 - Development requests use the local backend. Production requests use the relative `/api` path, which Nginx forwards to Express while serving the frontend's static build.
-
-## Current limitations
-
-- Password reset and email verification are not implemented in the available account flow.
-- Workout duration measures elapsed session time, including breaks, rather than active exercise time.
+- Password-reset tokens are stored as hashes and consumed when the password changes. A successful reset invalidates existing sign-in tokens, and reset endpoints are rate-limited.
 
 ## Third-party visuals  
 
